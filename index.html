@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Life Organiser</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="left">
+    <h1>Life Organiser</h1>
+    <div class="month-controls">
+      <button id="prevMonth" aria-label="Previous month">◀</button>
+      <div id="monthLabel" class="month-label">Month YYYY</div>
+      <button id="nextMonth" aria-label="Next month">▶</button>
+      <button id="todayBtn" class="ghost">Today</button>
+    </div>
+  </div>
+
+  <button id="addTaskBtn" class="primary">+ Add Task</button>
+</header>
+
+<section class="calendar-wrap">
+  <div class="weekdays">
+    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+  </div>
+  <div id="calendarGrid" class="calendar"></div>
+</section>
+
+<!-- Modal -->
+<div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+
+  <div class="modal-content">
+    <h2 id="modalTitle">Task</h2>
+
+    <label class="field">
+      <span>Task</span>
+      <input id="taskText" placeholder="e.g., Exam, birthday, essay plan..." />
+    </label>
+
+    <label class="field">
+      <span>Type (colour)</span>
+      <select id="taskType">
+        <option value="uni">Uni</option>
+        <option value="work">Work</option>
+        <option value="social">Plans</option>
+        <option value="family">Gym</option>
+        <option value="note">Random</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Date</span>
+      <input type="date" id="taskDate" />
+    </label>
+
+    <div class="time-row">
+      <label class="field">
+        <span>Start time</span>
+        <input type="time" id="taskStart" />
+      </label>
+
+      <label class="field">
+        <span>End time (optional)</span>
+        <input type="time" id="taskEnd" />
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button id="toggleDone" class="ghost hidden">Mark as done</button>
+      <button id="deleteTask" class="ghost danger hidden">Delete</button>
+      <button id="saveTask" class="primary">Save</button>
+      <button id="closeModal" class="ghost">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Right-click context menu -->
+<div id="contextMenu" class="context-menu hidden">
+  <button id="cmToggleDone">Mark as done</button>
+  <button id="cmDelete" class="danger">Delete</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
